@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ahmet 🤍 Nehir</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #090a16;
+            --card-bg: rgba(20, 22, 42, 0.65);
+            --card-border: rgba(255, 107, 157, 0.25);
+            --primary: #ff4d8d;
+            --secondary: #a855f7;
+            --text-main: #ffffff;
+            --text-muted: #b8bdd9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        #bgCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: auto;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 30px 20px 60px;
+            pointer-events: none;
+        }
+
+        .container > * {
+            pointer-events: auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 35px;
+            animation: fadeInDown 1s ease;
+        }
+
+        header h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.6rem;
+            background: linear-gradient(135deg, #ffffff, #ff7eb3, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(255, 77, 141, 0.3);
+        }
+
+        header h1 .emoji {
+            -webkit-text-fill-color: initial;
+            font-size: 2.8rem;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-top: 5px;
+        }
+
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(255, 107, 157, 0.5);
+        }
+
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #ffd1e3;
+        }
+
+        .month-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            padding: 8px 22px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(255, 77, 141, 0.4);
+        }
+
+        .counter-wrapper {
+            text-align: center;
+        }
+
+        .counter-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 12px;
+        }
+
+        .time-box {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            padding: 15px 8px;
+        }
+
+        .time-box span {
+            display: block;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .time-box small {
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            background: rgba(10, 12, 26, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            padding: 12px 14px;
+            color: #fff;
+            font-size: 0.9rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--primary);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        button.btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 12px 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.3s, transform 0.2s;
+        }
+
+        button.btn-primary:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        .item-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-height: 350px;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+
+        .item-list::-webkit-scrollbar {
+            width: 5px;
+        }
+        .item-list::-webkit-scrollbar-thumb {
+            background: rgba(255, 77, 141, 0.4);
+            border-radius: 10px;
+        }
+
+        .list-card {
+            background: rgba(255, 255, 255, 0.04);
+            border-left: 3px solid var(--primary);
+            padding: 12px 15px;
+            border-radius: 10px;
+            position: relative;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .list-card .header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+
+        .list-card .author {
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #ff85b3;
+        }
+
+        .list-card .date-tag {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            background: rgba(255, 255, 255, 0.08);
+            padding: 2px 8px;
+            border-radius: 6px;
+        }
+
+        .list-card p {
+            font-size: 0.9rem;
+            line-height: 1.4;
+            color: #f1f1f1;
+            word-break: break-word;
+        }
+
+        .delete-btn {
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            font-size: 0.8rem;
+            margin-left: 8px;
+            transition: color 0.2s;
+        }
+
+        .delete-btn:hover {
+            color: #ff4d4d;
+        }
+
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.7rem; }
+            header h1 .emoji { font-size: 2.1rem; }
+            .counter-grid { grid-template-columns: repeat(3, 1fr); }
+            .two-col { grid-template-columns: 1fr; }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.97); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="bgCanvas"></canvas>
+
+    <div class="container">
+        <header>
+            <h1 id="siteTitle">Ahmet <span class="emoji">🤍</span> Nehir</h1>
+            <p id="startDateText">Hikayemizin başladığı andan beri...</p>
+        </header>
+
+        <!-- Canlı İlişki Sayacı -->
+        <section class="glass-card counter-wrapper">
+            <div class="month-badge" id="currentMonthBadge">Hesaplanıyor...</div>
+            <div class="counter-grid">
+                <div class="time-box"><span id="years">0</span><small>Yıl</small></div>
+                <div class="time-box"><span id="months">0</span><small>Ay</small></div>
+                <div class="time-box"><span id="days">0</span><small>Gün</small></div>
+                <div class="time-box"><span id="hours">00</span><small>Saat</small></div>
+                <div class="time-box"><span id="minutes">00</span><small>Dakika</small></div>
+                <div class="time-box"><span id="seconds">00</span><small>Saniye</small></div>
+            </div>
+        </section>
+
+        <!-- Özel Günler ve Ortak Notlar -->
+        <div class="two-col">
+            <!-- Özel Günler -->
+            <section class="glass-card">
+                <h2 class="section-title">📅 Özel Günlerimiz</h2>
+                <div class="form-group">
+                    <input type="text" id="eventTitle" placeholder="Örn: İlk Buluşmamız, Doğum Günü...">
+                    <input type="date" id="eventDate">
+                    <button class="btn-primary" onclick="addEvent()">Özel Gün Ekle</button>
+                </div>
+                <div class="item-list" id="eventsList"></div>
+            </section>
+
+            <!-- Birbirimize Notlar -->
+            <section class="glass-card">
+                <h2 class="section-title">💌 Birbirimize Notlar</h2>
+                <div class="form-group">
+                    <select id="noteAuthor">
+                        <option value="Ahmet">Ahmet'ten Nehir'e</option>
+                        <option value="Nehir">Nehir'den Ahmet'e</option>
+                    </select>
+                    <textarea id="noteContent" placeholder="Ona güzel bir not bırak..."></textarea>
+                    <button class="btn-primary" onclick="addNote()">Notu Gönder ✨</button>
+                </div>
+                <div class="item-list" id="notesList"></div>
+            </section>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+        import { getDatabase, ref, push, onValue, remove } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+
+        // İlişki Başlangıç Tarihi: 12 Eylül 2026, 12:00
+        const RELATIONSHIP_START = "2026-09-12T12:00:00"; 
+
+        // Sizin Firebase Bilgileriniz (Entegre Edildi)
+        const firebaseConfig = {
+            apiKey: "AIzaSyCoei43VtW5lRRrl6xV3j_A7FYU5dte2mo",
+            authDomain: "nehir-ahmet.firebaseapp.com",
+            databaseURL: "https://nehir-ahmet-default-rtdb.firebaseio.com",
+            projectId: "nehir-ahmet",
+            storageBucket: "nehir-ahmet.firebasestorage.app",
+            messagingSenderId: "705025219073",
+            appId: "1:705025219073:web:41467ed065bdf44775be00",
+            measurementId: "G-0XETJR9C16"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+
+        const startDate = new Date(RELATIONSHIP_START);
+        document.getElementById("startDateText").innerText = 
+            `Başlangıç: ${startDate.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' })} - ${startDate.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })}`;
+
+        function updateCounter() {
+            const now = new Date();
+            if (now < startDate) return;
+
+            let years = now.getFullYear() - startDate.getFullYear();
+            let months = now.getMonth() - startDate.getMonth();
+            let days = now.getDate() - startDate.getDate();
+            let hours = now.getHours() - startDate.getHours();
+            let minutes = now.getMinutes() - startDate.getMinutes();
+            let seconds = now.getSeconds() - startDate.getSeconds();
+
+            if (seconds < 0) { seconds += 60; minutes--; }
+            if (minutes < 0) { minutes += 60; hours--; }
+            if (hours < 0) { hours += 24; days--; }
+            if (days < 0) {
+                const prevMonth = new Date(now.getFullYear(), now.getMonth(), 0);
+                days += prevMonth.getDate();
+                months--;
+            }
+            if (months < 0) { months += 12; years--; }
+
+            const totalCompletedMonths = (years * 12) + months;
+            const currentMonthNumber = totalCompletedMonths + 1;
+
+            document.getElementById("currentMonthBadge").innerText = `🤍 İlişkimizin ${currentMonthNumber}. Ayındayız 🤍`;
+            document.getElementById("years").innerText = years;
+            document.getElementById("months").innerText = months;
+            document.getElementById("days").innerText = days;
+            document.getElementById("hours").innerText = String(hours).padStart(2, '0');
+            document.getElementById("minutes").innerText = String(minutes).padStart(2, '0');
+            document.getElementById("seconds").innerText = String(seconds).padStart(2, '0');
+        }
+        setInterval(updateCounter, 1000);
+        updateCounter();
+
+        window.addNote = function() {
+            const author = document.getElementById("noteAuthor").value;
+            const content = document.getElementById("noteContent").value.trim();
+            if (!content) return alert("Lütfen bir not yaz!");
+
+            const noteObj = {
+                author,
+                content,
+                timestamp: new Date().toLocaleString('tr-TR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' })
+            };
+
+            push(ref(db, 'notes'), noteObj);
+            document.getElementById("noteContent").value = "";
+        };
+
+        window.deleteNote = function(id) {
+            remove(ref(db, `notes/${id}`));
+        };
+
+        function renderNotesHTML(notesArray) {
+            const list = document.getElementById("notesList");
+            list.innerHTML = notesArray.map(n => `
+                <div class="list-card">
+                    <div class="header-row">
+                        <span class="author">🤍 ${escapeHTML(n.author)}</span>
+                        <div>
+                            <span class="date-tag">${n.timestamp}</span>
+                            <button class="delete-btn" onclick="deleteNote('${n.id}')" title="Sil">✕</button>
+                        </div>
+                    </div>
+                    <p>${escapeHTML(n.content)}</p>
+                </div>
+            `).join('');
+        }
+
+        window.addEvent = function() {
+            const title = document.getElementById("eventTitle").value.trim();
+            const date = document.getElementById("eventDate").value;
+            if (!title || !date) return alert("Başlık ve tarih seçmelisin!");
+
+            const eventObj = { title, date };
+            push(ref(db, 'events'), eventObj);
+            document.getElementById("eventTitle").value = "";
+            document.getElementById("eventDate").value = "";
+        };
+
+        window.deleteEvent = function(id) {
+            remove(ref(db, `events/${id}`));
+        };
+
+        function calculateDaysDiff(dateStr) {
+            const target = new Date(dateStr);
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            target.setHours(0, 0, 0, 0);
+            const diffTime = target - today;
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            if (diffDays === 0) return "Bugün! 🎉";
+            if (diffDays > 0) return `${diffDays} gün kaldı`;
+            return `${Math.abs(diffDays)} gün önceydi`;
+        }
+
+        function renderEventsHTML(eventsArray) {
+            const list = document.getElementById("eventsList");
+            list.innerHTML = eventsArray.map(e => `
+                <div class="list-card" style="border-left-color: #a855f7;">
+                    <div class="header-row">
+                        <span class="author" style="color: #d8b4fe;">✨ ${escapeHTML(e.title)}</span>
+                        <div>
+                            <span class="date-tag">${new Date(e.date).toLocaleDateString('tr-TR')} (${calculateDaysDiff(e.date)})</span>
+                            <button class="delete-btn" onclick="deleteEvent('${e.id}')" title="Sil">✕</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        onValue(ref(db, 'notes'), (snapshot) => {
+            const data = snapshot.val();
+            const arr = data ? Object.keys(data).map(key => ({ id: key, ...data[key] })).reverse() : [];
+            renderNotesHTML(arr);
+        });
+
+        onValue(ref(db, 'events'), (snapshot) => {
+            const data = snapshot.val();
+            const arr = data ? Object.keys(data).map(key => ({ id: key, ...data[key] })) : [];
+            renderEventsHTML(arr);
+        });
+
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, tag => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
+            }[tag]));
+        }
+    </script>
+
+    <script>
+        const canvas = document.getElementById('bgCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let burstHearts = [];
+        let mouse = { x: null, y: null, radius: 130 };
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        window.addEventListener('mousemove', e => { mouse.x = e.x; mouse.y = e.y; });
+        window.addEventListener('touchmove', e => {
+            if (e.touches.length > 0) {
+                mouse.x = e.touches[0].clientX;
+                mouse.y = e.touches[0].clientY;
+            }
+        });
+        window.addEventListener('mouseout', () => { mouse.x = null; mouse.y = null; });
+        window.addEventListener('touchend', () => { mouse.x = null; mouse.y = null; });
+
+        function createBurst(x, y) {
+            for (let i = 0; i < 8; i++) {
+                burstHearts.push({
+                    x: x,
+                    y: y,
+                    vx: (Math.random() - 0.5) * 5,
+                    vy: (Math.random() - 0.5) * 5 - 1,
+                    size: Math.random() * 10 + 8,
+                    alpha: 1,
+                    color: Math.random() > 0.5 ? '#ffffff' : '#ff4d8d'
+                });
+            }
+        }
+        canvas.addEventListener('click', e => createBurst(e.clientX, e.clientY));
+        canvas.addEventListener('touchstart', e => {
+            if (e.touches.length > 0) createBurst(e.touches[0].clientX, e.touches[0].clientY);
+        });
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2.5 + 1;
+                this.vx = (Math.random() - 0.5) * 0.8;
+                this.vy = (Math.random() - 0.5) * 0.8;
+                this.isHeart = Math.random() < 0.15;
+                this.color = Math.random() > 0.4 ? 'rgba(255, 255, 255, 0.7)' : 'rgba(255, 107, 157, 0.75)';
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+
+                if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+
+                if (mouse.x !== null && mouse.y !== null) {
+                    let dx = mouse.x - this.x;
+                    let dy = mouse.y - this.y;
+                    let distance = Math.sqrt(dx * dx + dy * dy);
+                    if (distance < mouse.radius) {
+                        this.x -= dx * 0.015;
+                        this.y -= dy * 0.015;
+                    }
+                }
+            }
+
+            draw() {
+                ctx.fillStyle = this.color;
+                if (this.isHeart) {
+                    drawHeart(ctx, this.x, this.y, this.size * 3.5, this.color);
+                } else {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+        }
+
+        function drawHeart(context, x, y, size, color) {
+            context.save();
+            context.beginPath();
+            const topCurveHeight = size * 0.3;
+            context.moveTo(x, y + topCurveHeight);
+            context.bezierCurveTo(x, y, x - size / 2, y, x - size / 2, y + topCurveHeight);
+            context.bezierCurveTo(x - size / 2, y + (size + topCurveHeight) / 2, x, y + (size + topCurveHeight) / 1.4, x, y + size);
+            context.bezierCurveTo(x, y + (size + topCurveHeight) / 1.4, x + size / 2, y + (size + topCurveHeight) / 2, x + size / 2, y + topCurveHeight);
+            context.bezierCurveTo(x + size / 2, y, x, y, x, y + topCurveHeight);
+            context.closePath();
+            context.fillStyle = color;
+            context.fill();
+            context.restore();
+        }
+
+        function initParticles() {
+            particles = [];
+            const count = Math.min(Math.floor((canvas.width * canvas.height) / 11000), 110);
+            for (let i = 0; i < count; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function connectParticles() {
+            for (let a = 0; a < particles.length; a++) {
+                for (let b = a + 1; b < particles.length; b++) {
+                    let dx = particles[a].x - particles[b].x;
+                    let dy = particles[a].y - particles[b].y;
+                    let dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < 110) {
+                        ctx.strokeStyle = `rgba(255, 255, 255, ${0.18 - dist / 600})`;
+                        ctx.lineWidth = 0.8;
+                        ctx.beginPath();
+                        ctx.moveTo(particles[a].x, particles[a].y);
+                        ctx.lineTo(particles[b].x, particles[b].y);
+                        ctx.stroke();
+                    }
+                }
+                if (mouse.x !== null && mouse.y !== null) {
+                    let dx = particles[a].x - mouse.x;
+                    let dy = particles[a].y - mouse.y;
+                    let dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < mouse.radius) {
+                        ctx.strokeStyle = `rgba(255, 180, 210, ${0.45 - dist / 300})`;
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.moveTo(particles[a].x, particles[a].y);
+                        ctx.lineTo(mouse.x, mouse.y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            connectParticles();
+
+            for (let i = burstHearts.length - 1; i >= 0; i--) {
+                let h = burstHearts[i];
+                h.x += h.vx;
+                h.y += h.vy;
+                h.alpha -= 0.02;
+                if (h.alpha <= 0) {
+                    burstHearts.splice(i, 1);
+                } else {
+                    ctx.save();
+                    ctx.globalAlpha = h.alpha;
+                    drawHeart(ctx, h.x, h.y, h.size, h.color);
+                    ctx.restore();
+                }
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        initParticles();
+        animate();
+    </script>
+</body>
+</html>
