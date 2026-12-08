@@ -3,7 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090a16">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Ahmet 🤍 Nehir">
     <title>Ahmet 🤍 Nehir</title>
+    <link rel="manifest" href='data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22Ahmet%20%E2%99%A1%20Nehir%22%2C%22short_name%22%3A%22Ahmet%20%E2%99%A1%20Nehir%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23090a16%22%2C%22theme_color%22%3A%22%23090a16%22%7D'>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -340,9 +346,8 @@
         import { getDatabase, ref, push, onValue, remove } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
 
         // İlişki Başlangıç Tarihi: 12 Eylül 2026, 12:00
-        const RELATIONSHIP_START = "2026-09-12T23:33:00"; 
+        const RELATIONSHIP_START = "2026-09-12T12:00:00"; 
 
-        // Sizin Firebase Bilgileriniz (Entegre Edildi)
         const firebaseConfig = {
             apiKey: "AIzaSyCoei43VtW5lRRrl6xV3j_A7FYU5dte2mo",
             authDomain: "nehir-ahmet.firebaseapp.com",
@@ -382,10 +387,7 @@
             }
             if (months < 0) { months += 12; years--; }
 
-            const totalCompletedMonths = (years * 12) + months;
-            const currentMonthNumber = totalCompletedMonths + 1;
-
-            document.getElementById("currentMonthBadge").innerText = `🤍 İlişkimizin ${currentMonthNumber - 1}. Ayın İçindeyiz 🤍`;
+            document.getElementById("currentMonthBadge").innerText = `🤍 İlişkimizin ${months}. Ayın İçindeyiz 🤍`;
             document.getElementById("years").innerText = years;
             document.getElementById("months").innerText = months;
             document.getElementById("days").innerText = days;
